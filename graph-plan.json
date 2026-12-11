@@ -4680,7 +4680,9 @@
       "agent": "diagnostics-worker",
       "task": "Quantify window sensitivity and uncertainty",
       "depends_on": [
-        "P10.06.1.spec"
+        "P10.06.1.spec",
+        "P10.limits.empty",
+        "P10.limits.window"
       ],
       "accept": "Tabulate the estimate and uncertainty by control, resolution and predeclared window. Identify unstable windows using the frozen rule and preserve failed controls.",
       "output": "evidence/P10.06.1.work.md"
@@ -7162,6 +7164,26 @@
       "repository_inputs": [
         "docs/COCKPIT.md"
       ]
+    },
+    {
+      "id": "P10.limits.empty",
+      "agent": "diagnostics-worker",
+      "depends_on": [
+        "P10.01.close"
+      ],
+      "task": "Evaluate the frozen estimator with insufficient points or zero usable counts.",
+      "accept": "Record undefined scales and the reason. Verify the report does not publish a finite dimension from an undefined logarithm or normalization.",
+      "output": "evidence/P10.limits.empty.md"
+    },
+    {
+      "id": "P10.limits.window",
+      "agent": "diagnostics-worker",
+      "depends_on": [
+        "P10.01.close"
+      ],
+      "task": "Evaluate a control with no scale interval satisfying the frozen selection rule.",
+      "accept": "Preserve rejected intervals and their diagnostics. Report unresolved dimension and verify the window was not enlarged after inspection.",
+      "output": "evidence/P10.limits.window.md"
     }
   ],
   "conditional_execution": {
