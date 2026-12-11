@@ -1067,7 +1067,11 @@
       "agent": "independent-reviewer",
       "task": "Verify: Replay from archived manifest and compare hashes",
       "depends_on": [
-        "P00.18.1.work"
+        "P00.18.1.work",
+        "P00.harness.config",
+        "P00.harness.units",
+        "P00.harness.unknown",
+        "P00.harness.timescale"
       ],
       "accept": "Replay the check or inspect the artifact against the frozen criterion. Record the verdict.",
       "output": "evidence/P00.18.1.check.md"
@@ -6706,6 +6710,58 @@
       "task": "Restore serialized random substream counters mid-sequence.",
       "accept": "Compare the next draws for each entity against uninterrupted draws and verify the restored counters advance exactly once.",
       "output": "evidence/P01.rng.resume.md"
+    },
+    {
+      "id": "P00.harness.config",
+      "agent": "build-test-worker",
+      "depends_on": [
+        "P00.06.close"
+      ],
+      "task": "Serialize the same deterministic configuration twice.",
+      "accept": "Compare canonical bytes and digest after a read/write roundtrip.",
+      "output": "evidence/P00.harness.config.md",
+      "repository_inputs": [
+        "experiments/R00/PLAN.md"
+      ]
+    },
+    {
+      "id": "P00.harness.units",
+      "agent": "build-test-worker",
+      "depends_on": [
+        "P00.06.close"
+      ],
+      "task": "Submit one dimensionally incompatible quantity to the pilot interface.",
+      "accept": "Capture the rejected field and confirm simulation state did not advance.",
+      "output": "evidence/P00.harness.units.md",
+      "repository_inputs": [
+        "experiments/R00/PLAN.md"
+      ]
+    },
+    {
+      "id": "P00.harness.unknown",
+      "agent": "build-test-worker",
+      "depends_on": [
+        "P00.06.close"
+      ],
+      "task": "Roundtrip a measured zero alongside an unavailable measurement.",
+      "accept": "Verify the zero retains its unit and the unavailable value retains its reason.",
+      "output": "evidence/P00.harness.unknown.md",
+      "repository_inputs": [
+        "experiments/R00/PLAN.md"
+      ]
+    },
+    {
+      "id": "P00.harness.timescale",
+      "agent": "build-test-worker",
+      "depends_on": [
+        "P00.06.close"
+      ],
+      "task": "Replay equal physical steps at two presentation speeds in the headless harness.",
+      "accept": "Compare physical timestamps and state digests at matched steps.",
+      "output": "evidence/P00.harness.timescale.md",
+      "repository_inputs": [
+        "experiments/R00/PLAN.md"
+      ]
     }
   ],
   "conditional_execution": {
