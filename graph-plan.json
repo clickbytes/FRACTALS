@@ -2287,8 +2287,11 @@
       "depends_on": [
         "P02.09.1.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
-      "output": "evidence/P02.09.1.work.md"
+      "accept": "Run dt, dt/2 and dt/4 to the same physical time from identical initial conditions. Tabulate trajectory error, energy drift and observed order for each refinement pair. State when the order is undefined.",
+      "output": "evidence/P02.09.1.work.md",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P02.09.1.check",
@@ -2407,8 +2410,11 @@
       "depends_on": [
         "P03.01.1.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
-      "output": "evidence/P03.01.1.work.md"
+      "accept": "Freeze deterministic particle positions, masses, target IDs and softening kernel/length. Archive an independent direct FP64 reference acceleration for each target, omitting self contributions under the stated convention.",
+      "output": "evidence/P03.01.1.work.md",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P03.01.1.check",
@@ -2567,8 +2573,11 @@
       "depends_on": [
         "P03.05.1.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
-      "output": "evidence/P03.05.1.work.md"
+      "accept": "Hold the input, target subset and softening fixed across opening angles. Report absolute and scaled acceleration errors with a frozen nonzero denominator policy, plus measured cost per angle.",
+      "output": "evidence/P03.05.1.work.md",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P03.05.1.check",
@@ -2598,8 +2607,11 @@
         "P03.05.close",
         "P03.B11.budget"
       ],
-      "accept": "Record one fixture, observable, and decision rule before execution.",
-      "output": "evidence/P03.06.1.spec.md"
+      "accept": "Select bounded particle counts from the documented ladder using measured resource limits. Record which proposed sizes are excluded, with the cap and reason, before timing.",
+      "output": "evidence/P03.06.1.spec.md",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P03.06.1.work",
