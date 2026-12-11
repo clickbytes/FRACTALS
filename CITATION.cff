@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: Cite the exact commit and experiment manifest.
+title: FRACTALS — Fractal Physics Engine
+type: software
+authors:
+  - name: clickbytes
+repository-code: https://github.com/clickbytes/FRACTALS

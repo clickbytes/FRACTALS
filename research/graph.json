@@ -1,0 +1,767 @@
+{
+  "schema": "fractals.hypothesis.graph/1",
+  "status": "draft",
+  "max_depth": 6,
+  "depth_definition": "1 + maximum parent depth; validation and evidence do not mutate physics",
+  "operators": [
+    "SHIFT",
+    "TIE",
+    "ADD",
+    "DELETE",
+    "REPLACE",
+    "SYMMETRY",
+    "BOUNDARY",
+    "DYNAMICS",
+    "CROSSOVER",
+    "COUNTEREXAMPLE",
+    "REPAIR"
+  ],
+  "administrative": [
+    "RECALL",
+    "CANONICALIZE",
+    "DEDUPE",
+    "AUDIT",
+    "VALIDATE"
+  ],
+  "nodes": [
+    {
+      "id": "D0",
+      "depth": 0,
+      "parents": [],
+      "title": "Reference physics and frozen corpus",
+      "owner": "FRACTALS",
+      "experiment": "Freeze controls, sources and bounds",
+      "gate": "reference manifest exists; no physical result assumed",
+      "status": "planned"
+    },
+    {
+      "id": "A1",
+      "family": "A",
+      "depth": 1,
+      "parents": [
+        "D0"
+      ],
+      "title": "Reference dispersion",
+      "owner": "time-matters",
+      "experiment": "derive/check E,p,phase,proper time for free massive and massless cases",
+      "gate": "SR reference; analytic residual",
+      "status": "planned"
+    },
+    {
+      "id": "A2",
+      "family": "A",
+      "depth": 2,
+      "parents": [
+        "A1"
+      ],
+      "title": "Operational clock",
+      "owner": "time-matters",
+      "experiment": "compare finite internal energy gaps at fixed p and fixed v",
+      "gate": "independent two-level Hamiltonian; report errors",
+      "status": "planned"
+    },
+    {
+      "id": "A3",
+      "family": "A",
+      "depth": 3,
+      "parents": [
+        "A2"
+      ],
+      "title": "Mutate energy coupling",
+      "owner": "time-matters",
+      "experiment": "vary internal-inertial coupling only with explicit action",
+      "gate": "positive energy; compare SR null",
+      "status": "planned"
+    },
+    {
+      "id": "A4",
+      "family": "A",
+      "depth": 4,
+      "parents": [
+        "A3"
+      ],
+      "title": "Composite clocks",
+      "owner": "time-matters",
+      "experiment": "include bound and field energy; isolated stationary and accelerating controls",
+      "gate": "mass defect and independent composite reference",
+      "status": "planned"
+    },
+    {
+      "id": "A5",
+      "family": "A",
+      "depth": 5,
+      "parents": [
+        "A4"
+      ],
+      "title": "Common rate",
+      "owner": "time-matters",
+      "experiment": "compare several species and interaction energies",
+      "gate": "same-v ratios and covariance; no fit-only criterion",
+      "status": "planned"
+    },
+    {
+      "id": "A6",
+      "family": "A",
+      "depth": 6,
+      "parents": [
+        "A5"
+      ],
+      "title": "Clock discriminator",
+      "owner": "time-matters",
+      "experiment": "freeze a new clock observable not used in fit",
+      "gate": "held-out result or exclude family",
+      "status": "planned"
+    },
+    {
+      "id": "B1",
+      "family": "B",
+      "depth": 1,
+      "parents": [
+        "D0"
+      ],
+      "title": "Distinct speeds",
+      "owner": "time-matters,TRUTH",
+      "experiment": "derive characteristic matrix for two fields",
+      "gate": "uncoupled and mass-mixing nulls",
+      "status": "planned"
+    },
+    {
+      "id": "B2",
+      "family": "B",
+      "depth": 2,
+      "parents": [
+        "B1"
+      ],
+      "title": "RG reference",
+      "owner": "time-matters,TRUTH",
+      "experiment": "reproduce published two-sector speed flow",
+      "gate": "published beta coefficients and reference curve",
+      "status": "planned"
+    },
+    {
+      "id": "B3",
+      "family": "B",
+      "depth": 3,
+      "parents": [
+        "B2"
+      ],
+      "title": "Mutate coupling network",
+      "owner": "time-matters,TRUTH",
+      "experiment": "test physically derived interactions vs graph-consensus toy",
+      "gate": "stability, hyperbolicity, no hand-inserted convergence",
+      "status": "planned"
+    },
+    {
+      "id": "B4",
+      "family": "B",
+      "depth": 4,
+      "parents": [
+        "B3"
+      ],
+      "title": "Radiative limits",
+      "owner": "time-matters,TRUTH",
+      "experiment": "propagate thresholds, loop corrections and uncertainties",
+      "gate": "SME sector-specific constraints, no universal bound",
+      "status": "planned"
+    },
+    {
+      "id": "B5",
+      "family": "B",
+      "depth": 5,
+      "parents": [
+        "B4"
+      ],
+      "title": "Shared cone",
+      "owner": "time-matters,TRUTH",
+      "experiment": "test several sectors and composite probes",
+      "gate": "front velocity and principal symbol, not group speed alone",
+      "status": "planned"
+    },
+    {
+      "id": "B6",
+      "family": "B",
+      "depth": 6,
+      "parents": [
+        "B5"
+      ],
+      "title": "Causal discriminator",
+      "owner": "time-matters,TRUTH",
+      "experiment": "compare retarded response/clock predictions",
+      "gate": "operational causal null and independent constraints",
+      "status": "planned"
+    },
+    {
+      "id": "C1",
+      "family": "C",
+      "depth": 1,
+      "parents": [
+        "D0"
+      ],
+      "title": "Energy ledger",
+      "owner": "BABE,NICEIL",
+      "experiment": "derive conserved quantities for closed and open reference systems",
+      "gate": "known analytical energy balance",
+      "status": "planned"
+    },
+    {
+      "id": "C2",
+      "family": "C",
+      "depth": 2,
+      "parents": [
+        "C1"
+      ],
+      "title": "Nuclear/atomic binding",
+      "owner": "BABE,NICEIL",
+      "experiment": "compare mass defect and nuclear mass tables",
+      "gate": "independent data, source overlap audit",
+      "status": "planned"
+    },
+    {
+      "id": "C3",
+      "family": "C",
+      "depth": 3,
+      "parents": [
+        "C2"
+      ],
+      "title": "Mutate inertia",
+      "owner": "BABE,NICEIL",
+      "experiment": "parameterize differential coupling with clear validity",
+      "gate": "equivalence limits, physical positivity",
+      "status": "planned"
+    },
+    {
+      "id": "C4",
+      "family": "C",
+      "depth": 4,
+      "parents": [
+        "C3"
+      ],
+      "title": "Composite stress-energy",
+      "owner": "BABE,NICEIL",
+      "experiment": "track full internal energy and boundary flux",
+      "gate": "reference composite and radiation accounting",
+      "status": "planned"
+    },
+    {
+      "id": "C5",
+      "family": "C",
+      "depth": 5,
+      "parents": [
+        "C4"
+      ],
+      "title": "Propagate via bridges",
+      "owner": "BABE,NICEIL",
+      "experiment": "test response across atomic and matter levels",
+      "gate": "no hidden mass/energy duplication",
+      "status": "planned"
+    },
+    {
+      "id": "C6",
+      "family": "C",
+      "depth": 6,
+      "parents": [
+        "C5"
+      ],
+      "title": "Composition discriminator",
+      "owner": "BABE,NICEIL",
+      "experiment": "predict differential response of new composition",
+      "gate": "held-out clock/free-fall bound",
+      "status": "planned"
+    },
+    {
+      "id": "D1",
+      "family": "D",
+      "depth": 1,
+      "parents": [
+        "D0"
+      ],
+      "title": "Geometry reconstruction controls",
+      "owner": "MATTER,Objectivity",
+      "experiment": "reproduce causal-set/EPS scoped results",
+      "gate": "known geometry, independent references",
+      "status": "planned"
+    },
+    {
+      "id": "D2",
+      "family": "D",
+      "depth": 2,
+      "parents": [
+        "D1"
+      ],
+      "title": "Coordinate-free graph",
+      "owner": "MATTER,Objectivity",
+      "experiment": "recover distances from relational observations",
+      "gate": "held-out distances, missing scale documented",
+      "status": "planned"
+    },
+    {
+      "id": "D3",
+      "family": "D",
+      "depth": 3,
+      "parents": [
+        "D2"
+      ],
+      "title": "Mutate locality",
+      "owner": "MATTER,Objectivity",
+      "experiment": "change adjacency/topology with explicit rules",
+      "gate": "causality and stability; compare random graph",
+      "status": "planned"
+    },
+    {
+      "id": "D4",
+      "family": "D",
+      "depth": 4,
+      "parents": [
+        "D3"
+      ],
+      "title": "Dimension reconstruction",
+      "owner": "MATTER,Objectivity",
+      "experiment": "compare Hausdorff-like and spectral estimators",
+      "gate": "known dimension and finite-size controls",
+      "status": "planned"
+    },
+    {
+      "id": "D5",
+      "family": "D",
+      "depth": 5,
+      "parents": [
+        "D4"
+      ],
+      "title": "Effective geometry",
+      "owner": "MATTER,Objectivity",
+      "experiment": "recover propagation and weak-field observable",
+      "gate": "independent target; no inserted metric used as discovery",
+      "status": "planned"
+    },
+    {
+      "id": "D6",
+      "family": "D",
+      "depth": 6,
+      "parents": [
+        "D5"
+      ],
+      "title": "Geometric discriminator",
+      "owner": "MATTER,Objectivity",
+      "experiment": "test novel invariant or equivalence-only result",
+      "gate": "held-out curvature/propagation",
+      "status": "planned"
+    },
+    {
+      "id": "E1",
+      "family": "E",
+      "depth": 1,
+      "parents": [
+        "D0"
+      ],
+      "title": "State schema",
+      "owner": "BABE,MATTER,NICEIL",
+      "experiment": "map typed domains and missingness",
+      "gate": "schema, units, frame and source gates",
+      "status": "planned"
+    },
+    {
+      "id": "E2",
+      "family": "E",
+      "depth": 2,
+      "parents": [
+        "E1"
+      ],
+      "title": "Reference ladder",
+      "owner": "BABE,MATTER,NICEIL",
+      "experiment": "validate one reference per supported regime",
+      "gate": "independent solvers and benchmark errors",
+      "status": "planned"
+    },
+    {
+      "id": "E3",
+      "family": "E",
+      "depth": 3,
+      "parents": [
+        "E2"
+      ],
+      "title": "Perturb inputs",
+      "owner": "BABE,MATTER,NICEIL",
+      "experiment": "propagate dimensionless perturbations through closure",
+      "gate": "conservation and covariance; sensitivity controls",
+      "status": "planned"
+    },
+    {
+      "id": "E4",
+      "family": "E",
+      "depth": 4,
+      "parents": [
+        "E3"
+      ],
+      "title": "Bridge mutation",
+      "owner": "BABE,MATTER,NICEIL",
+      "experiment": "compare restriction/prolongation and model switching",
+      "gate": "roundtrip, matched-error cost, no exact microstate claim",
+      "status": "planned"
+    },
+    {
+      "id": "E5",
+      "family": "E",
+      "depth": 5,
+      "parents": [
+        "E4"
+      ],
+      "title": "Fractal diagnostics",
+      "owner": "BABE,MATTER,NICEIL",
+      "experiment": "estimate scaling on generated and observed data",
+      "gate": "matched density and selection nulls; convergence",
+      "status": "planned"
+    },
+    {
+      "id": "E6",
+      "family": "E",
+      "depth": 6,
+      "parents": [
+        "E5"
+      ],
+      "title": "Cross-scale prediction",
+      "owner": "BABE,MATTER,NICEIL",
+      "experiment": "predict withheld macro observable using validated micro closure",
+      "gate": "independent comparison, failure allowed",
+      "status": "planned"
+    },
+    {
+      "id": "F1",
+      "family": "F",
+      "depth": 1,
+      "parents": [
+        "D0"
+      ],
+      "title": "Causal observation",
+      "owner": "TRUTH,ASAP",
+      "experiment": "implement observation operator and calibration reference",
+      "gate": "retarded signal and known delay null",
+      "status": "planned"
+    },
+    {
+      "id": "F2",
+      "family": "F",
+      "depth": 2,
+      "parents": [
+        "F1"
+      ],
+      "title": "Constraint map",
+      "owner": "TRUTH,ASAP",
+      "experiment": "record measured limits and covariance",
+      "gate": "source lineage and regime coverage",
+      "status": "planned"
+    },
+    {
+      "id": "F3",
+      "family": "F",
+      "depth": 3,
+      "parents": [
+        "F2"
+      ],
+      "title": "Mutate observation model",
+      "owner": "TRUTH,ASAP",
+      "experiment": "vary noise, aperture and response before test",
+      "gate": "sham and injected signal controls",
+      "status": "planned"
+    },
+    {
+      "id": "F4",
+      "family": "F",
+      "depth": 4,
+      "parents": [
+        "F3"
+      ],
+      "title": "Identifiability",
+      "owner": "TRUTH,ASAP",
+      "experiment": "sensitivity rank and posterior degeneracy",
+      "gate": "prior and nuisance sensitivity; matched baselines",
+      "status": "planned"
+    },
+    {
+      "id": "F5",
+      "family": "F",
+      "depth": 5,
+      "parents": [
+        "F4"
+      ],
+      "title": "Blind predictions",
+      "owner": "TRUTH,ASAP",
+      "experiment": "freeze model and data split by independent lineage",
+      "gate": "calibration/holdout separation",
+      "status": "planned"
+    },
+    {
+      "id": "F6",
+      "family": "F",
+      "depth": 6,
+      "parents": [
+        "F5"
+      ],
+      "title": "Empirical verdict",
+      "owner": "TRUTH,ASAP",
+      "experiment": "report effect, uncertainty, nulls and scope",
+      "gate": "replication or bounds; not discovery by simulation",
+      "status": "planned"
+    },
+    {
+      "id": "G1",
+      "family": "G",
+      "depth": 1,
+      "parents": [
+        "D0"
+      ],
+      "title": "Audit criticality",
+      "owner": "SEED,SEED-G,AVED,dessert",
+      "experiment": "separate F1/F2 endpoint and V2/tangency",
+      "gate": "check known failed gates and conventions",
+      "status": "planned"
+    },
+    {
+      "id": "G2",
+      "family": "G",
+      "depth": 2,
+      "parents": [
+        "G1"
+      ],
+      "title": "Fixed-point comparison",
+      "owner": "SEED,SEED-G,AVED,dessert",
+      "experiment": "distinguish scalar minima, RG and flavour symmetry points",
+      "gate": "typed relation graph, not analogy as derivation",
+      "status": "planned"
+    },
+    {
+      "id": "G3",
+      "family": "G",
+      "depth": 3,
+      "parents": [
+        "G2"
+      ],
+      "title": "Mutate common sector",
+      "owner": "SEED,SEED-G,AVED,dessert",
+      "experiment": "propose explicit shared action or symmetry",
+      "gate": "parameter cost, gauge consistency, prior-art dedupe",
+      "status": "planned"
+    },
+    {
+      "id": "G4",
+      "family": "G",
+      "depth": 4,
+      "parents": [
+        "G3"
+      ],
+      "title": "Coupled flow",
+      "owner": "SEED,SEED-G,AVED,dessert",
+      "experiment": "compute threshold and running with reference solver",
+      "gate": "reproduce benchmark before interpreting result",
+      "status": "planned"
+    },
+    {
+      "id": "G5",
+      "family": "G",
+      "depth": 5,
+      "parents": [
+        "G4"
+      ],
+      "title": "Parameter reduction",
+      "owner": "SEED,SEED-G,AVED,dessert",
+      "experiment": "count physical independent parameters and decoder cost",
+      "gate": "held-out flavour/criticality test; random controls",
+      "status": "planned"
+    },
+    {
+      "id": "G6",
+      "family": "G",
+      "depth": 6,
+      "parents": [
+        "G5"
+      ],
+      "title": "Foundation verdict",
+      "owner": "SEED,SEED-G,AVED,dessert",
+      "experiment": "state discriminating prediction or reject link",
+      "gate": "independent observation; no arbitrary retune",
+      "status": "planned"
+    },
+    {
+      "id": "H1",
+      "family": "H",
+      "depth": 1,
+      "parents": [
+        "D0"
+      ],
+      "title": "Transform dictionary",
+      "owner": "SPECIAL-THEORY-OF-OBJECTIVITY,MATTER",
+      "experiment": "define variables, frames and invariant observables",
+      "gate": "explicit invertible map and domain",
+      "status": "planned"
+    },
+    {
+      "id": "H2",
+      "family": "H",
+      "depth": 2,
+      "parents": [
+        "H1"
+      ],
+      "title": "Counterexamples",
+      "owner": "SPECIAL-THEORY-OF-OBJECTIVITY,MATTER",
+      "experiment": "test photons, bound states, curvature, anomalies",
+      "gate": "known equivalence boundaries",
+      "status": "planned"
+    },
+    {
+      "id": "H3",
+      "family": "H",
+      "depth": 3,
+      "parents": [
+        "H2"
+      ],
+      "title": "Mutate relational dynamics",
+      "owner": "SPECIAL-THEORY-OF-OBJECTIVITY,MATTER",
+      "experiment": "propose explicit underlying rule",
+      "gate": "no coordinate or clock inserted unnoticed",
+      "status": "planned"
+    },
+    {
+      "id": "H4",
+      "family": "H",
+      "depth": 4,
+      "parents": [
+        "H3"
+      ],
+      "title": "Bridge descriptions",
+      "owner": "SPECIAL-THEORY-OF-OBJECTIVITY,MATTER",
+      "experiment": "compute both maps and information loss",
+      "gate": "same observables at same conditions",
+      "status": "planned"
+    },
+    {
+      "id": "H5",
+      "family": "H",
+      "depth": 5,
+      "parents": [
+        "H4"
+      ],
+      "title": "Identifiability test",
+      "owner": "SPECIAL-THEORY-OF-OBJECTIVITY,MATTER",
+      "experiment": "search dimensionless observational difference",
+      "gate": "equivalent model baseline and calibration",
+      "status": "planned"
+    },
+    {
+      "id": "H6",
+      "family": "H",
+      "depth": 6,
+      "parents": [
+        "H5"
+      ],
+      "title": "MIDDLE GROUND verdict",
+      "owner": "SPECIAL-THEORY-OF-OBJECTIVITY,MATTER",
+      "experiment": "classify reparameterization, novel prediction or failure",
+      "gate": "independent discriminator or no-new-physics verdict",
+      "status": "planned"
+    },
+    {
+      "id": "X1",
+      "depth": 3,
+      "parents": [
+        "A2",
+        "C2"
+      ],
+      "title": "Clock from complete internal energy",
+      "owner": "time-matters,NICEIL",
+      "experiment": "Compare phase beat with bound energy accounting",
+      "gate": "independent composite control",
+      "status": "planned"
+    },
+    {
+      "id": "X2",
+      "depth": 4,
+      "parents": [
+        "B3",
+        "D3"
+      ],
+      "title": "Shared cone from relational dynamics",
+      "owner": "MATTER,TRUTH",
+      "experiment": "Test physically derived cone convergence on relational model",
+      "gate": "stable causal dynamics and independent limit",
+      "status": "planned"
+    },
+    {
+      "id": "X3",
+      "depth": 5,
+      "parents": [
+        "C4",
+        "E4"
+      ],
+      "title": "Energy transfer through 8D bridges",
+      "owner": "BABE,MATTER",
+      "experiment": "Propagate binding energy with conservative flux correction",
+      "gate": "roundtrip and boundary accounting",
+      "status": "planned"
+    },
+    {
+      "id": "X4",
+      "depth": 5,
+      "parents": [
+        "B4",
+        "G4"
+      ],
+      "title": "Criticality versus cone emergence",
+      "owner": "AVED,dessert",
+      "experiment": "Try explicit common action with two independent reference gates",
+      "gate": "no conflation of fixed points; held-out constraint",
+      "status": "planned"
+    },
+    {
+      "id": "X5",
+      "depth": 6,
+      "parents": [
+        "F5",
+        "H5"
+      ],
+      "title": "Observable distinction",
+      "owner": "TRUTH,Objectivity",
+      "experiment": "Compare competing representations using sealed probes",
+      "gate": "independent likelihood and nuisance audit",
+      "status": "planned"
+    },
+    {
+      "id": "X6",
+      "depth": 6,
+      "parents": [
+        "A5",
+        "C5",
+        "E5"
+      ],
+      "title": "Universal clock across matter",
+      "owner": "BABE,NICEIL",
+      "experiment": "Check several forms of energy and macro closures",
+      "gate": "same-v held-out ratios and uncertainty",
+      "status": "planned"
+    },
+    {
+      "id": "X7",
+      "depth": 6,
+      "parents": [
+        "X2",
+        "X4"
+      ],
+      "title": "Shared effective structure",
+      "owner": "FRACTALS",
+      "experiment": "Join only if both parent gates pass",
+      "gate": "novel invariant or document redundancy",
+      "status": "planned"
+    },
+    {
+      "id": "X8",
+      "depth": 5,
+      "parents": [
+        "D4",
+        "E4"
+      ],
+      "title": "Scale-dependent geometry versus AMR artifact",
+      "owner": "FRACTALS,TRUTH",
+      "experiment": "Compare real dimension estimates under changing resolution",
+      "gate": "manufactured fractals and matched nonfractal null",
+      "status": "planned"
+    }
+  ]
+}
