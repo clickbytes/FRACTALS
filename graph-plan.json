@@ -203,7 +203,11 @@
         "P00.04.1.spec"
       ],
       "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
-      "output": "evidence/P00.04.1.work.md"
+      "output": "evidence/P00.04.1.work.md",
+      "repository_inputs": [
+        "experiments/R00/PLAN.md",
+        "MASTERPROMPT.md"
+      ]
     },
     {
       "id": "P00.04.1.check",
@@ -6339,7 +6343,11 @@
         "P11.gate"
       ],
       "accept": "Record resolved path, checksum, revision and schema. Verify research/graph.json against §12.2. If missing, inspect candidate graph files and record provenance, actual families and crossovers. Mark blocked if equivalence cannot be established. Keep engineering nodes out of genealogy counts.",
-      "output": "evidence/P12.lineage.source.md"
+      "output": "evidence/P12.lineage.source.md",
+      "repository_inputs": [
+        "research/graph.json",
+        "MASTERPROMPT.md"
+      ]
     },
     {
       "id": "P12.selection.error",
