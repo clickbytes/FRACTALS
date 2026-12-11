@@ -5588,7 +5588,8 @@
       "depends_on": [
         "P09.B10",
         "P09.inspector.selection",
-        "P09.stream.review"
+        "P09.stream.review",
+        "P09.compare.review"
       ],
       "accept": "actual screenshots/tests, scale ruler, lock, time controls, no physics by camera",
       "output": "evidence/P09.gate.md"
@@ -7109,6 +7110,58 @@
       "task": "Resolve the GPU timing evidence for the cross-backend summary.",
       "accept": "Pass with complete verified GPU repetitions when available. On a confirmed unsupported backend, pass with the probe reference and an explicit unavailable GPU summary. Fail if an enabled backend produced missing or invalid measurements.",
       "output": "evidence/P00.cuda.timing-review.md"
+    },
+    {
+      "id": "P09.compare.fixtures",
+      "agent": "state-worker",
+      "depends_on": [
+        "P09.01.close"
+      ],
+      "task": "Prepare two labeled recorded model runs sampled at different cadences.",
+      "accept": "Provide model IDs, observable IDs, dimensions, units, physical epochs and one missing sample. Label generated comparison data as a fixture.",
+      "output": "evidence/P09.compare.fixtures.md",
+      "repository_inputs": [
+        "docs/COCKPIT.md"
+      ]
+    },
+    {
+      "id": "P09.compare.align",
+      "agent": "cockpit-worker",
+      "depends_on": [
+        "P09.compare.fixtures"
+      ],
+      "task": "Match baseline and experimental observations in physical time.",
+      "accept": "Declare the alignment rule and tolerance. Show matched values in common units and mark unmatched epochs unavailable.",
+      "output": "evidence/P09.compare.align.md",
+      "repository_inputs": [
+        "docs/COCKPIT.md"
+      ]
+    },
+    {
+      "id": "P09.compare.display",
+      "agent": "cockpit-worker",
+      "depends_on": [
+        "P09.compare.align"
+      ],
+      "task": "Display synchronized model values and their signed difference.",
+      "accept": "Show both model IDs, time, observable and unit. Clear the difference when the pair is unavailable or dimensionally incompatible.",
+      "output": "evidence/P09.compare.display.md",
+      "repository_inputs": [
+        "docs/COCKPIT.md"
+      ]
+    },
+    {
+      "id": "P09.compare.review",
+      "agent": "independent-reviewer",
+      "depends_on": [
+        "P09.compare.display"
+      ],
+      "task": "Replay the comparison fixture at two presentation speeds.",
+      "accept": "Check identical matched pairs and differences at fixed physical epochs. Capture an unmatched sample and an incompatible observable case.",
+      "output": "evidence/P09.compare.review.md",
+      "repository_inputs": [
+        "docs/COCKPIT.md"
+      ]
     }
   ],
   "conditional_execution": {
