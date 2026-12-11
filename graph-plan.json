@@ -1221,7 +1221,10 @@
         "fields": "local origin, region bounds, metric ID, volume, resolution",
         "units_and_constraints": "m, m³, specified frame",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.1.work",
@@ -1238,7 +1241,10 @@
         "fields": "local origin, region bounds, metric ID, volume, resolution",
         "units_and_constraints": "m, m³, specified frame",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.1.check",
@@ -1255,7 +1261,10 @@
         "fields": "local origin, region bounds, metric ID, volume, resolution",
         "units_and_constraints": "m, m³, specified frame",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.2.spec",
@@ -1272,7 +1281,10 @@
         "fields": "local propagation model, event dependencies, retarded response",
         "units_and_constraints": "m/s, s, graph; distinguish front vs phase speed",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.2.work",
@@ -1289,7 +1301,10 @@
         "fields": "local propagation model, event dependencies, retarded response",
         "units_and_constraints": "m/s, s, graph; distinguish front vs phase speed",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.2.check",
@@ -1306,7 +1321,10 @@
         "fields": "local propagation model, event dependencies, retarded response",
         "units_and_constraints": "m/s, s, graph; distinguish front vs phase speed",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.3.spec",
@@ -1323,7 +1341,10 @@
         "fields": "state/species ID, spin, phase difference, density operator or closure",
         "units_and_constraints": "normalized representation; optional by regime",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.3.work",
@@ -1340,7 +1361,10 @@
         "fields": "state/species ID, spin, phase difference, density operator or closure",
         "units_and_constraints": "normalized representation; optional by regime",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.3.check",
@@ -1357,7 +1381,10 @@
         "fields": "state/species ID, spin, phase difference, density operator or closure",
         "units_and_constraints": "normalized representation; optional by regime",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.4.spec",
@@ -1374,7 +1401,10 @@
         "fields": "mass, momentum, kinetic/internal/binding/field energy, stress",
         "units_and_constraints": "kg, kg·m/s, J, Pa; declare conventions",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.4.work",
@@ -1391,7 +1421,10 @@
         "fields": "mass, momentum, kinetic/internal/binding/field energy, stress",
         "units_and_constraints": "kg, kg·m/s, J, Pa; declare conventions",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.4.check",
@@ -1408,7 +1441,10 @@
         "fields": "mass, momentum, kinetic/internal/binding/field energy, stress",
         "units_and_constraints": "kg, kg·m/s, J, Pa; declare conventions",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.5.spec",
@@ -1425,7 +1461,10 @@
         "fields": "species/isotope composition, charge, counts, parcel weights",
         "units_and_constraints": "explicit mass/number basis; positivity",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.5.work",
@@ -1442,7 +1481,10 @@
         "fields": "species/isotope composition, charge, counts, parcel weights",
         "units_and_constraints": "explicit mass/number basis; positivity",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.5.check",
@@ -1459,7 +1501,10 @@
         "fields": "species/isotope composition, charge, counts, parcel weights",
         "units_and_constraints": "explicit mass/number basis; positivity",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.6.spec",
@@ -1476,7 +1521,10 @@
         "fields": "model IDs, couplings, field conditions, EOS/potential",
         "units_and_constraints": "versioned units, parameters, validity",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.6.work",
@@ -1493,7 +1541,10 @@
         "fields": "model IDs, couplings, field conditions, EOS/potential",
         "units_and_constraints": "versioned units, parameters, validity",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.6.check",
@@ -1510,7 +1561,10 @@
         "fields": "model IDs, couplings, field conditions, EOS/potential",
         "units_and_constraints": "versioned units, parameters, validity",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.7.spec",
@@ -1527,7 +1581,10 @@
         "fields": "temperature, pressure, density, entropy, phase",
         "units_and_constraints": "K, Pa, kg/m³, J/K; ensemble definition",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.7.work",
@@ -1544,7 +1601,10 @@
         "fields": "temperature, pressure, density, entropy, phase",
         "units_and_constraints": "K, Pa, kg/m³, J/K; ensemble definition",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.7.check",
@@ -1561,7 +1621,10 @@
         "fields": "temperature, pressure, density, entropy, phase",
         "units_and_constraints": "K, Pa, kg/m³, J/K; ensemble definition",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.8.spec",
@@ -1578,7 +1641,10 @@
         "fields": "reactions, event lineage, epochs, rates and residence time",
         "units_and_constraints": "s, s^-1, graph; observed vs inferred history",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.8.work",
@@ -1595,7 +1661,10 @@
         "fields": "reactions, event lineage, epochs, rates and residence time",
         "units_and_constraints": "s, s^-1, graph; observed vs inferred history",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.8.check",
@@ -1612,7 +1681,10 @@
         "fields": "reactions, event lineage, epochs, rates and residence time",
         "units_and_constraints": "s, s^-1, graph; observed vs inferred history",
         "source": "MASTERPROMPT.md §4"
-      }
+      },
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
     },
     {
       "id": "P01.04.close",
@@ -5556,7 +5628,10 @@
       ],
       "accept": "actual bandwidth, median/p95, CPU/GPU differential, RSS/VRAM, end-to-end",
       "output": "evidence/P00.B00.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P02.B01",
@@ -5569,7 +5644,10 @@
       ],
       "accept": "phase/trajectory error, energy and momentum, dt convergence",
       "output": "evidence/P02.B01.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P03.B02",
@@ -5586,7 +5664,10 @@
       ],
       "accept": "direct oracle on small subset, force error vs opening angle, time/N, memory",
       "output": "evidence/P03.B02.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P05.B03",
@@ -5604,7 +5685,10 @@
       ],
       "accept": "analytic shock/advection, L1/L2 error, positivity, CFL, flux residual",
       "output": "evidence/P05.B03.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P04.B04",
@@ -5622,7 +5706,10 @@
       ],
       "accept": "split/merge roundtrip, ownership, conserved totals, boundary work and flux",
       "output": "evidence/P04.B04.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P06.B05",
@@ -5639,7 +5726,10 @@
       ],
       "accept": "independent reaction-box output, species bounds, residual, stiffness",
       "output": "evidence/P06.B05.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P07.B06",
@@ -5654,7 +5744,10 @@
       ],
       "accept": "vetted potential, energy, distribution/transport observable, independent LAMMPS comparison",
       "output": "evidence/P07.B06.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P08.B07",
@@ -5672,7 +5765,10 @@
       ],
       "accept": "closure error, uncertainty transfer, cost vs independent/feasible direct baseline",
       "output": "evidence/P08.B07.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P11.B08",
@@ -5689,7 +5785,10 @@
       ],
       "accept": "SR analytic and internal-gap reference; unsupported photon rest clock; fixed-p vs fixed-v",
       "output": "evidence/P11.B08.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P10.B09",
@@ -5706,7 +5805,10 @@
       ],
       "accept": "known fractal/Poisson/radial controls, estimator bias, resolution/window effects",
       "output": "evidence/P10.B09.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P09.B10",
@@ -5723,7 +5825,10 @@
       ],
       "accept": "checksums/tolerance, same simulated t across timescales, camera independence",
       "output": "evidence/P09.B10.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements. Include links to all seven predecessor reports for the phase reviewer."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements. Include links to all seven predecessor reports for the phase reviewer.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P03.B11",
@@ -5737,7 +5842,10 @@
       ],
       "accept": "bounded increasing N, caps, safe failure, throughput and peak memory",
       "output": "evidence/P03.B11.md",
-      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements."
+      "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
+      "repository_inputs": [
+        "docs/BENCHMARKS.md"
+      ]
     },
     {
       "id": "P03.B11.budget",
@@ -6464,7 +6572,10 @@
       ],
       "task": "Prepare a versioned selected-region snapshot fixture.",
       "accept": "Include stable region ID, epoch, represented mass, count or weight, domain values, units, uncertainty, availability, residual and provenance.",
-      "output": "evidence/P09.inspector.fixture.md"
+      "output": "evidence/P09.inspector.fixture.md",
+      "repository_inputs": [
+        "docs/COCKPIT.md"
+      ]
     },
     {
       "id": "P09.inspector.domains",
@@ -6474,7 +6585,10 @@
       ],
       "task": "Bind all eight domain rows to the selected snapshot.",
       "accept": "Verify each displayed value, unit and uncertainty against the fixture, preserving unknown and unsupported states.",
-      "output": "evidence/P09.inspector.domains.md"
+      "output": "evidence/P09.inspector.domains.md",
+      "repository_inputs": [
+        "docs/COCKPIT.md"
+      ]
     },
     {
       "id": "P09.inspector.ledger",
@@ -6484,7 +6598,10 @@
       ],
       "task": "Display the selected region ownership and conservation ledger.",
       "accept": "Match represented mass, count or weight, residual units and validity warning to the fixture.",
-      "output": "evidence/P09.inspector.ledger.md"
+      "output": "evidence/P09.inspector.ledger.md",
+      "repository_inputs": [
+        "docs/COCKPIT.md"
+      ]
     },
     {
       "id": "P09.inspector.selection",
@@ -6495,7 +6612,10 @@
       ],
       "task": "Switch between two recorded regions at a common epoch.",
       "accept": "Check every inspector field belongs to the selected ID. Confirm missing data clears the previous reading and save screenshot evidence.",
-      "output": "evidence/P09.inspector.selection.md"
+      "output": "evidence/P09.inspector.selection.md",
+      "repository_inputs": [
+        "docs/COCKPIT.md"
+      ]
     },
     {
       "id": "P09.stream.fixture",
@@ -6659,7 +6779,10 @@
       ],
       "task": "Validate the isolated isothermal cloud used by the frozen manifest.",
       "accept": "Record extent, density, temperature and boundary conditions. Compare one equilibrium or collapse observable against an independent reference at matched times.",
-      "output": "evidence/P08.scenario.cloud.md"
+      "output": "evidence/P08.scenario.cloud.md",
+      "repository_inputs": [
+        "docs/SCALE_BRIDGES.md"
+      ]
     },
     {
       "id": "P08.scenario.potential",
@@ -6669,7 +6792,10 @@
       ],
       "task": "Verify the prescribed galactic field evaluated at the cloud.",
       "accept": "Record potential version, coordinate frame and units. Compare acceleration at named positions against an independent evaluation.",
-      "output": "evidence/P08.scenario.potential.md"
+      "output": "evidence/P08.scenario.potential.md",
+      "repository_inputs": [
+        "docs/SCALE_BRIDGES.md"
+      ]
     },
     {
       "id": "P08.scenario.validity",
@@ -6679,7 +6805,10 @@
       ],
       "task": "Check the cloud sample against the microscopic closure validity range.",
       "accept": "Record density, temperature, uncertainty and model limits. If unsupported, label the bridge and identify a separate controlled micro case for interface testing.",
-      "output": "evidence/P08.scenario.validity.md"
+      "output": "evidence/P08.scenario.validity.md",
+      "repository_inputs": [
+        "docs/SCALE_BRIDGES.md"
+      ]
     },
     {
       "id": "P01.rng.seed",
