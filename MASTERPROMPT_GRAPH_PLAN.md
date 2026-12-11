@@ -208,6 +208,10 @@ Entry gates: P11. Exit criteria: MASTERPROMPT.md §13, P12.
 | P12.07 | Evaluate frozen selection on withheld observations if available |
 | P12.08 | Record empirical, null or unresolved verdict |
 
+## End-of-session handoff
+
+Use the owner report in MASTERPROMPT.md §18. Gather the accepted node IDs, revision, exact reproduction commands, configuration and seed from this session. Link raw outputs through the evidence indexes and distinguish executed checks from pending work. Count an engineering phase only after its phase gate has accepted the evidence. Report research outcomes from the actual candidate ledger, with the maximum observed mutation depth. Include an actual screenshot or recorded scene when produced. Name one next eligible node with its direct predecessor verdicts and unresolved blockers.
+
 ## Research handoff
 
 Read the current research/graph.json before assigning a scientific slot. For each eligible family or crossover in §12.2, issue separate assignments to verify parent evidence, specify one physical change, freeze its discriminator and budget, run the ordinary-physics control, evaluate the candidate and archive the verdict. Record actual parent IDs for a physical mutation. Administrative tasks add no mutation depth. Stop at D6. Keep holdout access separate from model selection.
