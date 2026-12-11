@@ -254,6 +254,39 @@ def capability_reason(report):
     return matches[0].strip() if len(matches) == 1 else None
 
 
+def build_report_contract(task):
+    common = [
+        "TASK_ID, TASK_SHA256 and PLAN_SHA256 from this packet",
+        "evidence paths and limitations",
+    ]
+    if task["id"].endswith(".spec"):
+        required = common + [
+            "the fixture or input, observable, acceptance criterion, expected result and decision rule",
+            "state that no execution result was observed if this task only defines the specification",
+        ]
+    elif task["id"].endswith(".work"):
+        required = common + [
+            "changed paths, or none",
+            "reproduction command and expected and observed result",
+        ]
+    elif task["id"].endswith(".check"):
+        required = common + [
+            "independent inspection or replay against the frozen specification and worker evidence",
+            "review steps, expected and observed or inspected result, and verdict rationale",
+        ]
+    else:
+        required = common + [
+            "findings for the assigned gate or curation task",
+            "the predecessor evidence reviewed and any unresolved gaps",
+        ]
+    return {
+        "final_verdict_line": "Exactly one line: VERDICT: ACCEPTED, FAILED, BLOCKED or UNAVAILABLE.",
+        "required_content": required,
+        "output_path": task["output"],
+        "claim": "If assigned with --claim, replace the STATUS: IN_PROGRESS stub with the completed report.",
+    }
+
+
 def dependency_results(task, nodes, root, task_hashes):
     results = []
     for dependency_id in task["depends_on"]:
@@ -393,18 +426,7 @@ def build_packet(task, graph, nodes, root, plan_bytes, task_hashes):
             source: hashlib.sha256((root / source).read_bytes()).hexdigest()
             for source in dict.fromkeys([graph["source"], *task.get("repository_inputs", [])])
         },
-        "report_contract": {
-            "final_verdict_line": "Exactly one line: VERDICT: ACCEPTED, FAILED, BLOCKED or UNAVAILABLE.",
-            "required_content": [
-                "TASK_ID, TASK_SHA256 and PLAN_SHA256 from this packet",
-                "changed paths",
-                "reproduction command",
-                "expected and observed result",
-                "evidence links, units where applicable, and limitations",
-            ],
-            "output_path": task["output"],
-            "claim": "If assigned with --claim, replace the STATUS: IN_PROGRESS stub with the completed report.",
-        },
+        "report_contract": build_report_contract(task),
     }
     if task["id"] in {
         rule["probe"] for rule in graph["conditional_execution"].values()
