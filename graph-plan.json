@@ -3755,7 +3755,10 @@
       "agent": "independent-reviewer",
       "task": "Verify: Define closure input units and validity",
       "depends_on": [
-        "P07.03.1.work"
+        "P07.03.1.work",
+        "P07.closure.inside",
+        "P07.closure.boundary",
+        "P07.closure.outside"
       ],
       "accept": "Replay the check or inspect the artifact against the frozen criterion. Record the verdict.",
       "output": "evidence/P07.03.1.check.md"
@@ -6972,6 +6975,45 @@
       "output": "evidence/P01.status.contradictory.md",
       "repository_inputs": [
         "docs/STATE_8D.md"
+      ]
+    },
+    {
+      "id": "P07.closure.inside",
+      "agent": "molecular-test-worker",
+      "depends_on": [
+        "P07.03.1.work"
+      ],
+      "task": "Query the closure at a documented in-range state.",
+      "accept": "Verify the returned observable, units, uncertainty, source and model version against the pinned reference.",
+      "output": "evidence/P07.closure.inside.md",
+      "repository_inputs": [
+        "docs/SCALE_BRIDGES.md"
+      ]
+    },
+    {
+      "id": "P07.closure.boundary",
+      "agent": "molecular-test-worker",
+      "depends_on": [
+        "P07.03.1.work"
+      ],
+      "task": "Exercise each declared applicability limit.",
+      "accept": "Record behavior on the boundary and immediately on either side under the documented inclusivity rule.",
+      "output": "evidence/P07.closure.boundary.md",
+      "repository_inputs": [
+        "docs/SCALE_BRIDGES.md"
+      ]
+    },
+    {
+      "id": "P07.closure.outside",
+      "agent": "molecular-test-worker",
+      "depends_on": [
+        "P07.03.1.work"
+      ],
+      "task": "Submit a physically unsupported cloud-to-sample request.",
+      "accept": "Return unsupported with the failing criterion and preserve the parent state. Confirm no numerical coefficient is silently substituted.",
+      "output": "evidence/P07.closure.outside.md",
+      "repository_inputs": [
+        "docs/SCALE_BRIDGES.md"
       ]
     }
   ],
