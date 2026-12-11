@@ -989,7 +989,8 @@
       "task": "Compute timing median",
       "depends_on": [
         "P00.17.1.spec",
-        "P00.cuda.walltime"
+        "P00.11.1.work",
+        "P00.cuda.timing-review"
       ],
       "accept": "Compute median independently per size and backend from completed raw repetitions after excluding warmups. CPU rows are required.",
       "output": "evidence/P00.17.1.work.md"
@@ -1020,7 +1021,8 @@
       "task": "Compute timing p95",
       "depends_on": [
         "P00.17.2.spec",
-        "P00.cuda.walltime"
+        "P00.11.1.work",
+        "P00.cuda.timing-review"
       ],
       "accept": "Report p95 per size and backend with sample count, quantile convention and source run ID. CPU rows are required.",
       "output": "evidence/P00.17.2.work.md"
@@ -7096,13 +7098,25 @@
       "repository_inputs": [
         "experiments/R00/PLAN.md"
       ]
+    },
+    {
+      "id": "P00.cuda.timing-review",
+      "agent": "independent-reviewer",
+      "depends_on": [
+        "P00.cuda.walltime",
+        "P00.12.1.check"
+      ],
+      "task": "Resolve the GPU timing evidence for the cross-backend summary.",
+      "accept": "Pass with complete verified GPU repetitions when available. On a confirmed unsupported backend, pass with the probe reference and an explicit unavailable GPU summary. Fail if an enabled backend produced missing or invalid measurements.",
+      "output": "evidence/P00.cuda.timing-review.md"
     }
   ],
   "conditional_execution": {
     "cuda_r00": {
       "probe": "P00.12.1.work",
       "on_available": "Execute the assigned device measurement. A failed measurement fails the task.",
-      "on_unavailable": "Record unavailable with the probe evidence and exact reason. Reviewer verifies applicability. A closure may pass with documented unavailable device leaves. CPU evidence is mandatory."
+      "on_unavailable": "Record unavailable with the probe evidence and exact reason. Reviewer verifies applicability. A closure may pass with documented unavailable device leaves. CPU evidence is mandatory.",
+      "dependency_rule": "A confirmed unavailable conditional task supplies an unavailable evidence record to its reviewer. Ordinary tasks still require accepted evidence. A failed enabled-device check blocks downstream acceptance."
     },
     "cuda_p02": {
       "probe": "P02.cuda.probe",
