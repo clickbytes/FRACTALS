@@ -1,7 +1,7 @@
 {
   "model_ceiling": "Luna High",
   "default_model": "Luna High",
-  "dispatch": "Assign one ready node per agent instance. Every role inherits the model ceiling. Use a different instance for checking than for execution. Dependencies must pass. Serialize overlapping edits. Optional CUDA tasks may close as unavailable with probe evidence; carry this limitation into phase reports. For missing mandatory inputs, mark blocked. All nodes initially pending.",
+  "dispatch": "Readiness is determined from predecessor evidence files, not an implicit node status. Every output begins with exactly one VERDICT line. Capability probes also state CAPABILITY and, when absent, CAPABILITY_REASON. Dispatch only nodes listed ready. Conditional tasks whose reviewed probe reports unavailable are resolved with graph_task.py --resolve-unavailable TASK_ID. A failed enabled-capability task blocks its dependents.",
   "source": "MASTERPROMPT.md",
   "nodes": [
     {
@@ -650,7 +650,7 @@
       "depends_on": [
         "P00.12.1.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
+      "accept": "Record exactly one CAPABILITY value. Include build outcome, device identity, bounded smoke result and CAPABILITY_REASON when unavailable. Distinguish unsupported hardware/configuration from failure of an enabled backend.",
       "output": "evidence/P00.12.1.work.md"
     },
     {
@@ -660,7 +660,7 @@
       "depends_on": [
         "P00.12.1.work"
       ],
-      "accept": "Replay the check or inspect the artifact against the frozen criterion. Record the verdict.",
+      "accept": "Verify the probe evidence, device/build result and the single CAPABILITY declaration. Accept UNAVAILABLE only when the exact unsupported condition is evidenced.",
       "output": "evidence/P00.12.1.check.md"
     },
     {
@@ -2335,7 +2335,7 @@
       "task": "Compare optional GPU at matched error",
       "depends_on": [
         "P02.10.1.spec",
-        "P02.cuda.probe"
+        "P02.cuda.probe.check"
       ],
       "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
       "output": "evidence/P02.10.1.work.md",
@@ -5664,6 +5664,9 @@
       "handoff": "For every required metric, cite the run, measured value with units where applicable, baseline and decision. Return missing metrics to their producer. Apply the documented optional-device exception only to device measurements.",
       "repository_inputs": [
         "docs/BENCHMARKS.md"
+      ],
+      "accept_unavailable_inputs": [
+        "P00.transfer.bandwidth"
       ]
     },
     {
@@ -7050,7 +7053,7 @@
         "P02.09.close"
       ],
       "task": "Check availability of the P02 GPU gravity backend on the target machine.",
-      "accept": "Record build outcome, device identity and a bounded backend smoke result. Distinguish intentionally unsupported hardware or build configuration from failure of an enabled backend.",
+      "accept": "Record exactly one CAPABILITY value, build outcome, device identity and bounded smoke result. Include CAPABILITY_REASON when unavailable. Distinguish unsupported conditions from failure of an enabled backend.",
       "output": "evidence/P02.cuda.probe.md"
     },
     {
@@ -7111,7 +7114,10 @@
       ],
       "task": "Resolve the GPU timing evidence for the cross-backend summary.",
       "accept": "Pass with complete verified GPU repetitions when available. On a confirmed unsupported backend, pass with the probe reference and an explicit unavailable GPU summary. Fail if an enabled backend produced missing or invalid measurements.",
-      "output": "evidence/P00.cuda.timing-review.md"
+      "output": "evidence/P00.cuda.timing-review.md",
+      "accept_unavailable_inputs": [
+        "P00.cuda.walltime"
+      ]
     },
     {
       "id": "P09.compare.fixtures",
@@ -7184,6 +7190,16 @@
       "task": "Evaluate a control with no scale interval satisfying the frozen selection rule.",
       "accept": "Preserve rejected intervals and their diagnostics. Report unresolved dimension and verify the window was not enlarged after inspection.",
       "output": "evidence/P10.limits.window.md"
+    },
+    {
+      "id": "P02.cuda.probe.check",
+      "agent": "independent-reviewer",
+      "task": "Verify the P02 GPU capability probe and confirm its availability classification.",
+      "depends_on": [
+        "P02.cuda.probe"
+      ],
+      "accept": "Check the probe command and verify exactly one CAPABILITY value is reported with the supporting device/build evidence.",
+      "output": "evidence/P02.cuda.probe.check.md"
     }
   ],
   "conditional_execution": {
@@ -7191,12 +7207,14 @@
       "probe": "P00.12.1.work",
       "on_available": "Execute the assigned device measurement. A failed measurement fails the task.",
       "on_unavailable": "Record unavailable with the probe evidence and exact reason. Reviewer verifies applicability. A closure may pass with documented unavailable device leaves. CPU evidence is mandatory.",
-      "dependency_rule": "A confirmed unavailable conditional task supplies an unavailable evidence record to its reviewer. Ordinary tasks still require accepted evidence. A failed enabled-device check blocks downstream acceptance."
+      "dependency_rule": "A confirmed unavailable conditional task supplies an unavailable evidence record to its reviewer. Ordinary tasks still require accepted evidence. A failed enabled-device check blocks downstream acceptance.",
+      "probe_review": "P00.12.1.check"
     },
     "cuda_p02": {
       "probe": "P02.cuda.probe",
       "on_available": "Compare CPU and GPU with matched initial conditions and error tolerance. Report failures of an enabled backend.",
-      "on_unavailable": "Attach the probe report and record the reason for an unsupported GPU path. Retain all mandatory CPU checks."
+      "on_unavailable": "Attach the probe report and record the reason for an unsupported GPU path. Retain all mandatory CPU checks.",
+      "probe_review": "P02.cuda.probe.check"
     }
   },
   "phase_reading": {

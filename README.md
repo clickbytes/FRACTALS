@@ -46,6 +46,8 @@ flowchart TD
 | [RESEARCH_PROTOCOL.md](docs/RESEARCH_PROTOCOL.md) | Controls, falsification, statistical and evidence rules |
 | [GRAPH_PLAN.md](docs/GRAPH_PLAN.md) | D6 mutable research graph |
 | [graph.json](research/graph.json) | Machine-readable genealogy |
+| [graph-plan.json](graph-plan.json) | Granular engineering assignments and dependencies |
+| [MASTERPROMPT_GRAPH_PLAN.md](MASTERPROMPT_GRAPH_PLAN.md) | How agents claim, execute and review assignments |
 | [ROADMAP.md](docs/ROADMAP.md) | Engineering acceptance gates P00–P12 |
 | [BENCHMARKS.md](docs/BENCHMARKS.md) | CPU/GPU and physical correctness campaigns |
 | [SUBMODULES.md](docs/SUBMODULES.md) | Exact pins and upstream responsibilities |
@@ -63,6 +65,9 @@ flowchart TD
 git clone https://github.com/clickbytes/FRACTALS.git
 cd FRACTALS
 python tools/validate_graph.py
+python graph_task.py --list-ready
+# Claim one ready assignment and print its bounded task packet:
+python graph_task.py --claim P00.01.1.spec
 # Import only the modules needed by the current question:
 git submodule update --init --depth 1 -- related/BABE related/MATTER
 ```
