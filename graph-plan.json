@@ -841,7 +841,7 @@
       "depends_on": [
         "P00.15.2.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
+      "accept": "Archive one row per completed transfer with run ID, repetition, direction, payload bytes, elapsed seconds, timing method and synchronization boundary. Identify warmups separately.",
       "output": "evidence/P00.15.2.work.md",
       "condition": "cuda_r00"
     },
@@ -873,7 +873,7 @@
       "depends_on": [
         "P00.15.3.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
+      "accept": "Archive one row per completed transfer with run ID, repetition, direction, payload bytes, elapsed seconds, timing method and synchronization boundary. Identify warmups separately.",
       "output": "evidence/P00.15.3.work.md",
       "condition": "cuda_r00"
     },
@@ -917,7 +917,7 @@
       "depends_on": [
         "P00.16.1.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
+      "accept": "Reconcile transferred payload bytes by run ID, repetition and direction against buffer lengths and element sizes.",
       "output": "evidence/P00.16.1.work.md",
       "condition": "cuda_r00"
     },
@@ -5649,7 +5649,8 @@
         "P00.05.index",
         "P00.09.index",
         "P00.13.index",
-        "P00.17.index"
+        "P00.17.index",
+        "P00.transfer.bandwidth"
       ],
       "accept": "actual bandwidth, median/p95, CPU/GPU differential, RSS/VRAM, end-to-end",
       "output": "evidence/P00.B00.md",
@@ -7066,6 +7067,18 @@
       "task": "Implement the floating-point device transform and reduction.",
       "accept": "Record precision and reduction order, with a reproducible build invocation and no dependency on the CPU reference implementation.",
       "output": "evidence/P00.cuda.float.md"
+    },
+    {
+      "id": "P00.transfer.bandwidth",
+      "agent": "metrics-worker",
+      "depends_on": [
+        "P00.15.close",
+        "P00.16.close"
+      ],
+      "condition": "cuda_r00",
+      "task": "Compute measured host-to-device and device-to-host bandwidth separately.",
+      "accept": "Join byte counts and durations by run ID, repetition and direction. Report payload bytes per completed second, sample count and units. Flag missing pairs and zero-duration samples.",
+      "output": "evidence/P00.transfer.bandwidth.md"
     }
   ],
   "conditional_execution": {
