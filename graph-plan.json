@@ -2328,10 +2328,12 @@
       "agent": "gravity-worker",
       "task": "Compare optional GPU at matched error",
       "depends_on": [
-        "P02.10.1.spec"
+        "P02.10.1.spec",
+        "P02.cuda.probe"
       ],
       "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
-      "output": "evidence/P02.10.1.work.md"
+      "output": "evidence/P02.10.1.work.md",
+      "condition": "cuda_p02"
     },
     {
       "id": "P02.10.1.check",
@@ -2341,7 +2343,8 @@
         "P02.10.1.work"
       ],
       "accept": "Replay the check or inspect the artifact against the frozen criterion. Record the verdict.",
-      "output": "evidence/P02.10.1.check.md"
+      "output": "evidence/P02.10.1.check.md",
+      "condition": "cuda_p02"
     },
     {
       "id": "P02.10.close",
@@ -2358,7 +2361,7 @@
       "agent": "spec-author",
       "task": "Specify the input and acceptance criterion for: Export a deterministic dated scene",
       "depends_on": [
-        "P02.10.close"
+        "P02.09.close"
       ],
       "accept": "Record one fixture, observable, and decision rule before execution.",
       "output": "evidence/P02.11.1.spec.md"
@@ -7029,6 +7032,16 @@
       "repository_inputs": [
         "docs/SCALE_BRIDGES.md"
       ]
+    },
+    {
+      "id": "P02.cuda.probe",
+      "agent": "gravity-worker",
+      "depends_on": [
+        "P02.09.close"
+      ],
+      "task": "Check availability of the P02 GPU gravity backend on the target machine.",
+      "accept": "Record build outcome, device identity and a bounded backend smoke result. Distinguish intentionally unsupported hardware or build configuration from failure of an enabled backend.",
+      "output": "evidence/P02.cuda.probe.md"
     }
   ],
   "conditional_execution": {
@@ -7036,6 +7049,11 @@
       "probe": "P00.12.1.work",
       "on_available": "Execute the assigned device measurement. A failed measurement fails the task.",
       "on_unavailable": "Record unavailable with the probe evidence and exact reason. Reviewer verifies applicability. A closure may pass with documented unavailable device leaves. CPU evidence is mandatory."
+    },
+    "cuda_p02": {
+      "probe": "P02.cuda.probe",
+      "on_available": "Compare CPU and GPU with matched initial conditions and error tolerance. Report failures of an enabled backend.",
+      "on_unavailable": "Attach the probe report and record the reason for an unsupported GPU path. Retain all mandatory CPU checks."
     }
   },
   "phase_reading": {
