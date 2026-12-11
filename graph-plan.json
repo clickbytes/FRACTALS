@@ -4938,8 +4938,11 @@
       "depends_on": [
         "P12.01.1.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
-      "output": "evidence/P12.01.1.work.md"
+      "accept": "Read nodes[].id from the pinned research graph. Report duplicate IDs with row indices and compare unique ID count to row count before constructing any dictionary.",
+      "output": "evidence/P12.01.1.work.md",
+      "repository_inputs": [
+        "research/graph.json"
+      ]
     },
     {
       "id": "P12.01.1.check",
@@ -4969,8 +4972,11 @@
       "depends_on": [
         "P12.01.2.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
-      "output": "evidence/P12.01.2.work.md"
+      "accept": "Resolve every nodes[].parents entry against the verified ID set. Report unknown, self or duplicate parent references by child ID and count distinct parent edges.",
+      "output": "evidence/P12.01.2.work.md",
+      "repository_inputs": [
+        "research/graph.json"
+      ]
     },
     {
       "id": "P12.01.2.check",
@@ -5010,8 +5016,11 @@
       "depends_on": [
         "P12.02.1.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
-      "output": "evidence/P12.02.1.work.md"
+      "accept": "Topologically traverse nodes[].parents, reject cycles, assign roots depth zero and compute 1 + maximum parent depth for descendants. Compare every computed value to nodes[].depth and enforce max_depth. Archive discrepancies by ID.",
+      "output": "evidence/P12.02.1.work.md",
+      "repository_inputs": [
+        "research/graph.json"
+      ]
     },
     {
       "id": "P12.02.1.check",
