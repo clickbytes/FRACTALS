@@ -1,6 +1,7 @@
 """Print the self-contained assignment for one graph-plan node."""
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -10,12 +11,14 @@ def main():
     parser.add_argument("node", help="Task ID, for example P00.01.1.spec")
     args = parser.parse_args()
     path = Path(__file__).with_name("graph-plan.json")
-    graph = json.loads(path.read_text(encoding="utf-8"))
+    plan_bytes = path.read_bytes()
+    graph = json.loads(plan_bytes)
     nodes = {node["id"]: node for node in graph["nodes"]}
     if args.node not in nodes:
         parser.error(f"Unknown task ID: {args.node}")
     task = nodes[args.node]
     packet = {
+        'plan_sha256': hashlib.sha256(plan_bytes).hexdigest(),
         "assignment": task,
         "model_ceiling": graph["model_ceiling"],
         "source": graph["source"],
