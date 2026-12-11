@@ -988,7 +988,8 @@
       "agent": "build-worker",
       "task": "Compute timing median",
       "depends_on": [
-        "P00.17.1.spec"
+        "P00.17.1.spec",
+        "P00.cuda.walltime"
       ],
       "accept": "Compute median independently per size and backend from completed raw repetitions after excluding warmups. CPU rows are required.",
       "output": "evidence/P00.17.1.work.md"
@@ -1018,7 +1019,8 @@
       "agent": "build-worker",
       "task": "Compute timing p95",
       "depends_on": [
-        "P00.17.2.spec"
+        "P00.17.2.spec",
+        "P00.cuda.walltime"
       ],
       "accept": "Report p95 per size and backend with sample count, quantile convention and source run ID. CPU rows are required.",
       "output": "evidence/P00.17.2.work.md"
@@ -7079,6 +7081,21 @@
       "task": "Compute measured host-to-device and device-to-host bandwidth separately.",
       "accept": "Join byte counts and durations by run ID, repetition and direction. Report payload bytes per completed second, sample count and units. Flag missing pairs and zero-duration samples.",
       "output": "evidence/P00.transfer.bandwidth.md"
+    },
+    {
+      "id": "P00.cuda.walltime",
+      "agent": "build-worker",
+      "depends_on": [
+        "P00.13.close",
+        "P00.11.close"
+      ],
+      "condition": "cuda_r00",
+      "task": "Measure complete GPU workload latency with the host monotonic clock.",
+      "accept": "For each frozen size and repetition start before allocation and end after synchronized transfer of the validated result to host. Record raw seconds, run ID and warmup flag. State how CPU timing boundaries compare.",
+      "output": "evidence/P00.cuda.walltime.md",
+      "repository_inputs": [
+        "experiments/R00/PLAN.md"
+      ]
     }
   ],
   "conditional_execution": {
