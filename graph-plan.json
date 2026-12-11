@@ -1191,7 +1191,12 @@
       "agent": "independent-reviewer",
       "task": "Verify: Represent unknown and inapplicable values distinctly",
       "depends_on": [
-        "P01.03.1.work"
+        "P01.03.1.work",
+        "P01.status.known",
+        "P01.status.estimated",
+        "P01.status.unknown",
+        "P01.status.not_applicable",
+        "P01.status.contradictory"
       ],
       "accept": "Replay the check or inspect the artifact against the frozen criterion. Record the verdict.",
       "output": "evidence/P01.03.1.check.md"
@@ -6890,6 +6895,71 @@
       "output": "evidence/P00.harness.timescale.md",
       "repository_inputs": [
         "experiments/R00/PLAN.md"
+      ]
+    },
+    {
+      "id": "P01.status.known",
+      "agent": "state-test-worker",
+      "depends_on": [
+        "P01.03.1.work"
+      ],
+      "task": "Roundtrip one field carrying status KNOWN.",
+      "accept": "Preserve a measured zero with its unit and source. Verify frame, epoch and uncertainty metadata survive serialization as applicable.",
+      "output": "evidence/P01.status.known.md",
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
+    },
+    {
+      "id": "P01.status.estimated",
+      "agent": "state-test-worker",
+      "depends_on": [
+        "P01.03.1.work"
+      ],
+      "task": "Roundtrip one field carrying status ESTIMATED.",
+      "accept": "Preserve the estimate, method and uncertainty. Verify frame, epoch and uncertainty metadata survive serialization as applicable.",
+      "output": "evidence/P01.status.estimated.md",
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
+    },
+    {
+      "id": "P01.status.unknown",
+      "agent": "state-test-worker",
+      "depends_on": [
+        "P01.03.1.work"
+      ],
+      "task": "Roundtrip one field carrying status UNKNOWN.",
+      "accept": "Preserve the reason for missing data without emitting numeric zero. Verify frame, epoch and uncertainty metadata survive serialization as applicable.",
+      "output": "evidence/P01.status.unknown.md",
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
+    },
+    {
+      "id": "P01.status.not_applicable",
+      "agent": "state-test-worker",
+      "depends_on": [
+        "P01.03.1.work"
+      ],
+      "task": "Roundtrip one field carrying status NOT_APPLICABLE.",
+      "accept": "Preserve the regime-specific reason the field does not apply. Verify frame, epoch and uncertainty metadata survive serialization as applicable.",
+      "output": "evidence/P01.status.not_applicable.md",
+      "repository_inputs": [
+        "docs/STATE_8D.md"
+      ]
+    },
+    {
+      "id": "P01.status.contradictory",
+      "agent": "state-test-worker",
+      "depends_on": [
+        "P01.03.1.work"
+      ],
+      "task": "Roundtrip one field carrying status CONTRADICTORY.",
+      "accept": "Preserve the conflicting evidence references and explicit conflict status. Verify frame, epoch and uncertainty metadata survive serialization as applicable.",
+      "output": "evidence/P01.status.contradictory.md",
+      "repository_inputs": [
+        "docs/STATE_8D.md"
       ]
     }
   ],
