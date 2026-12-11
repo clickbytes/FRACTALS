@@ -3747,7 +3747,7 @@
       "depends_on": [
         "P07.03.1.spec"
       ],
-      "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
+      "accept": "Publish the request and response schema, units, admissible range and inclusivity of each bound, uncertainty representation, and unsupported-result contract.",
       "output": "evidence/P07.03.1.work.md"
     },
     {
@@ -6981,7 +6981,7 @@
       "id": "P07.closure.inside",
       "agent": "molecular-test-worker",
       "depends_on": [
-        "P07.03.1.work"
+        "P07.closure.query"
       ],
       "task": "Query the closure at a documented in-range state.",
       "accept": "Verify the returned observable, units, uncertainty, source and model version against the pinned reference.",
@@ -6994,7 +6994,7 @@
       "id": "P07.closure.boundary",
       "agent": "molecular-test-worker",
       "depends_on": [
-        "P07.03.1.work"
+        "P07.closure.query"
       ],
       "task": "Exercise each declared applicability limit.",
       "accept": "Record behavior on the boundary and immediately on either side under the documented inclusivity rule.",
@@ -7007,11 +7007,25 @@
       "id": "P07.closure.outside",
       "agent": "molecular-test-worker",
       "depends_on": [
-        "P07.03.1.work"
+        "P07.closure.query"
       ],
       "task": "Submit a physically unsupported cloud-to-sample request.",
       "accept": "Return unsupported with the failing criterion and preserve the parent state. Confirm no numerical coefficient is silently substituted.",
       "output": "evidence/P07.closure.outside.md",
+      "repository_inputs": [
+        "docs/SCALE_BRIDGES.md"
+      ]
+    },
+    {
+      "id": "P07.closure.query",
+      "agent": "molecular-worker",
+      "depends_on": [
+        "P07.03.1.work",
+        "P07.02.close"
+      ],
+      "task": "Implement the closure query for the validated molecular fixture.",
+      "accept": "From a dimensioned query, return the declared observable with units, uncertainty, source and model version, or a structured unsupported result. Provide a runnable invocation for the three applicability tests.",
+      "output": "evidence/P07.closure.query.md",
       "repository_inputs": [
         "docs/SCALE_BRIDGES.md"
       ]
