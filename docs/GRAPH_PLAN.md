@@ -1,5 +1,7 @@
 # FAFO / MIDDLE GROUND: mutable D6 genealogy
 
+For engineering assignments, see the [agent guide](../MASTERPROMPT_GRAPH_PLAN.md) and [task graph](../graph-plan.json). From the repository root, run python graph_task.py P00.01.1.spec for the first assignment. The D0-D6 identifiers below track research ancestry.
+
 57 planned nodes, 65 parent edges, eight families, eight crossover nodes. Depth is longest mutation lineage, not spatial AMR depth, scale index or engineering phase. The initial graph schedules candidate model changes/tests; a test that does not alter physics is administrative and can be attached without consuming depth. The initial assigned depths are reserved campaign slots, never an assertion that the corresponding physical mutations have been executed.
 
 ```mermaid
