@@ -688,7 +688,9 @@
       "agent": "build-worker",
       "task": "Run the bounded device transform if supported",
       "depends_on": [
-        "P00.13.1.spec"
+        "P00.13.1.spec",
+        "P00.cuda.integer",
+        "P00.cuda.float"
       ],
       "accept": "Provide the artifact or measurement, exact reproduction instructions, and observed result.",
       "output": "evidence/P00.13.1.work.md",
@@ -7042,6 +7044,28 @@
       "task": "Check availability of the P02 GPU gravity backend on the target machine.",
       "accept": "Record build outcome, device identity and a bounded backend smoke result. Distinguish intentionally unsupported hardware or build configuration from failure of an enabled backend.",
       "output": "evidence/P02.cuda.probe.md"
+    },
+    {
+      "id": "P00.cuda.integer",
+      "agent": "cuda-worker",
+      "depends_on": [
+        "P00.13.1.spec"
+      ],
+      "condition": "cuda_r00",
+      "task": "Implement the exact integer device transform and reduction.",
+      "accept": "Use the frozen finite input bounds and demonstrate that intermediate arithmetic stays representable.",
+      "output": "evidence/P00.cuda.integer.md"
+    },
+    {
+      "id": "P00.cuda.float",
+      "agent": "cuda-worker",
+      "depends_on": [
+        "P00.13.1.spec"
+      ],
+      "condition": "cuda_r00",
+      "task": "Implement the floating-point device transform and reduction.",
+      "accept": "Record precision and reduction order, with a reproducible build invocation and no dependency on the CPU reference implementation.",
+      "output": "evidence/P00.cuda.float.md"
     }
   ],
   "conditional_execution": {
