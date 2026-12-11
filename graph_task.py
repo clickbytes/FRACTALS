@@ -45,10 +45,25 @@ def extract_source_sections(source_text, section_ids):
         other[0] <= span[0] and other[1] >= span[1] and other != span
         for other in spans
     )]
-    return [
-        {"section": section_id, "text": "\n".join(lines[start:end]).strip()}
-        for start, end, section_id in sorted(selected)
-    ]
+    excerpts = []
+    requested = set(section_ids)
+    for start, end, section_id in sorted(selected):
+        context = []
+        parts = section_id.split(".")
+        for depth in range(1, len(parts)):
+            ancestor_id = ".".join(parts[:depth])
+            if ancestor_id in requested or ancestor_id not in heading_by_id:
+                continue
+            ancestor_start, ancestor_level = heading_by_id[ancestor_id]
+            first_child = next((
+                index for index, next_level, _ in headings
+                if index > ancestor_start and next_level > ancestor_level
+            ), None)
+            if first_child is not None:
+                context.extend(lines[ancestor_start:first_child])
+        excerpt = "\n".join([*context, *lines[start:end]]).strip()
+        excerpts.append({"section": section_id, "text": excerpt})
+    return excerpts
 
 
 def validate_graph(graph, root):
@@ -204,6 +219,23 @@ def archive_stale_report(task, root, task_hashes):
     return destination
 
 
+def archive_claim(task, root, task_hashes):
+    source = root / task["output"]
+    if not source.is_file():
+        raise ValueError(f"no claim exists for {task['id']}")
+    report = read_report(source, task["id"], task_hashes[task["id"]])
+    if report["issue"] != "in progress":
+        raise ValueError(f"report is not a current in-progress claim: {report['issue'] or report['verdict']}")
+    archive = root / "evidence" / "archive"
+    archive.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256(source.read_bytes()).hexdigest()[:12]
+    destination = archive / f"{task['id']}.{digest}.claim.md"
+    if destination.exists():
+        raise ValueError(f"claim already archived: {destination.relative_to(root)}")
+    source.replace(destination)
+    return destination
+
+
 def read_capability(report):
     if not report.get("text"):
         return None
@@ -323,9 +355,16 @@ def resolve_unavailable(task, graph, nodes, root, plan_bytes, task_hashes):
                 f"TASK_ID: {task['id']}",
                 f"TASK_SHA256: {task_hashes[task['id']]}",
                 f"PLAN_SHA256: {hashlib.sha256(plan_bytes).hexdigest()}",
+                "CAPABILITY: UNAVAILABLE",
                 f"REASON: {reason}",
                 f"CAPABILITY_PROBE: {probe['output']}",
                 f"CONDITION: {task['condition']}",
+                "EXPECTED: Execute this task only when its required capability is available.",
+                "OBSERVED: The accepted and reviewed capability probe classified the requirement as unavailable.",
+                f"REPRODUCTION: Run the probe command in {probe['output']}; create this record with graph_task.py --resolve-unavailable {task['id']}.",
+                f"EVIDENCE: {probe['output']}",
+                f"CHANGED_PATHS: {task['output']} (unavailable evidence record only).",
+                "LIMITATIONS: No execution, correctness, or performance claim is made for this task.",
                 "",
             ]))
     except FileExistsError as error:
@@ -426,6 +465,7 @@ def main():
     actions.add_argument("--resolve-unavailable", metavar="TASK", help="Record a conditional task as unavailable after its reviewed capability probe.")
     actions.add_argument("--claim", metavar="TASK", help="Reserve a ready task report and print its dispatch packet.")
     actions.add_argument("--archive-stale", metavar="TASK", help="Archive a report whose task hash no longer matches the current assignment.")
+    actions.add_argument("--release-claim", metavar="TASK", help="Archive an in-progress claim after its agent has stopped.")
     parser.add_argument("--preview", action="store_true", help="Print a task without requiring resolved predecessor evidence.")
     args = parser.parse_args()
     path = Path(__file__).with_name("graph-plan.json")
@@ -439,6 +479,15 @@ def main():
             parser.error(f"Unknown task ID: {args.archive_stale}")
         try:
             archived = archive_stale_report(nodes[args.archive_stale], root, task_hashes)
+        except ValueError as error:
+            parser.error(str(error))
+        print(archived.relative_to(root))
+        return
+    if args.release_claim:
+        if args.release_claim not in nodes:
+            parser.error(f"Unknown task ID: {args.release_claim}")
+        try:
+            archived = archive_claim(nodes[args.release_claim], root, task_hashes)
         except ValueError as error:
             parser.error(str(error))
         print(archived.relative_to(root))
