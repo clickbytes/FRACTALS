@@ -28,3 +28,7 @@ A cloud cell supplies number density, temperature, radiation, abundances and dus
 
 ## Spatial hierarchy
 Keep geometric AMR levels separate from physics levels. A binary linear-size hierarchy over 30 decades needs ceil(log2(10^30)) = 100 splits along a path. Avoid a full 8^100 tree. Multi-root tiles, explicit parent IDs and variable-length paths permit deep logical paths; Morton64 holds at most 21 bits per axis in 3D. A 100-level address needs 300 path bits before metadata. Jump between physical models via bridge records instead of forced adjacent subdivisions.
+
+### Related external research intake (2026-12-15)
+
+[Middle Ground / Pressure research note](static-scalar-hierarchy.md): exploratory external evidence, constraints, negative results and proposed follow-up; no new native claim or completed gate.

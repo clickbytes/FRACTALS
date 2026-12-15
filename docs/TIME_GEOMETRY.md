@@ -19,3 +19,7 @@ X_ell = (G,C,Q,P,M,I,T,K)_ell.
 For a selected normalized observable vector x, dx/ds = F(x;theta). Around a fixed point, A = Jacobian of F; complex eigenvalues may yield ell^alpha cos(omega ln(ell/ell_ref)+phi). This is a local expansion, not a universal world law. Oscillation frequency, scale interval, noise model and null must be fixed before test; a log-periodic fit is not a fractal proof. For separately modeled time evolution dx/dt = H(x,context), scale transformations must be checked for compatibility with the chosen effective flow, not conflated with time.
 
 MIDDLE GROUND denotes a candidate shared invariant description. Distinguish three verdicts: known equivalence, novel testable model, or unsupported. FOUNDATION criticality variants (end-point F1/F2, tangency, V2) are conditional and distinct from fixed points in dispersion. No automatic implication from one to the other.
+
+### Related external research intake (2026-12-15)
+
+[Middle Ground / Pressure research note](static-scalar-hierarchy.md): exploratory external evidence, constraints, negative results and proposed follow-up; no new native claim or completed gate.
