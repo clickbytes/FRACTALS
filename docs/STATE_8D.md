@@ -38,3 +38,7 @@ Use integrated mass/species counts, momentum, model-appropriate energy, charge a
 
 ## Model exchange
 A bridge receives parent summary, context, boundary conditions, requested observable, tolerance and seed. It returns child representation, residuals, lost degrees of freedom, uncertainty, validity and provenance. An unsupported request fails explicitly. Do not serialize arbitrary pointers or GPU addresses. Version schemas, require units, and validate on input.
+
+### Related external research intake (2026-12-15)
+
+[Middle Ground / Pressure research note](static-scalar-hierarchy.md): exploratory external evidence, constraints, negative results and proposed follow-up; no new native claim or completed gate.

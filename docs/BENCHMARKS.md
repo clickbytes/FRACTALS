@@ -18,3 +18,7 @@ All values below are proposed targets to freeze after pilot; no measurements yet
 | B11 | resource stress | adaptively increase N and region count | bounded RSS/VRAM, explicit refusal when cap reached |
 
 First target is 10^6 weighted elements for a **specified** gravity or simple grid test, not a guarantee of full multi-physics performance. Target sizes are not quotas. Report particle-steps/s, cells/s, solver residual, balance drift normalized by appropriate nonzero scale, cache hit, scheduling overhead, IO and error-vs-cost curves. Use independent GPU correctness checks and sanitized CPU tests; repeat on owner hardware. Numerical tolerances are problem-specific; e.g. closed manufactured mass transfer target relative residual ≤1e-10 in FP64, no generic tolerance for long-term chaotic trajectories. Distinguish reproducibility bitwise vs within numerical/statistical tolerance.
+
+### Related external research intake (2026-12-15)
+
+[Middle Ground / Pressure research note](static-scalar-hierarchy.md): exploratory external evidence, constraints, negative results and proposed follow-up; no new native claim or completed gate.
