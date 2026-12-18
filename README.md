@@ -74,7 +74,3 @@ git submodule update --init --depth 1 -- related/BABE related/MATTER
 
 The engine build will be added in P00/P01. Do not initialize submodules recursively: related projects can reference each other. Do not alter another repository from this one.
 
-
-## Cross-programme research checkpoint
-
-[Material Time — current research handoff](docs/material-time.md): scoped findings, limitations, local next steps and upstream revision.
