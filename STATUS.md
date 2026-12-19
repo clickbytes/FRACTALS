@@ -15,3 +15,10 @@
 | New physical results | none |
 
 Next: freeze R00 and build CPU-only reference with optional CUDA smoke. Do not increment engineering completion on documentation alone. No version release or claim of theory validation. 
+
+
+## External method intake — 2026-12-19
+
+[Restricted graph-growth reference packet](research/middleground-2026-12-19/README.md) is available for future CPU fixture work; no engineering milestone or scientific gate is credited.
+
+[MG-REL-02 scoped graph robustness reference](research/middleground-2026-12-19/mg-rel-02-session-01.md) updates the prospective CPU fixture with G1 evidence and matched-composition controls. No FRACTALS milestone is credited.
