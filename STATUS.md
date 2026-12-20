@@ -24,3 +24,8 @@ Next: freeze R00 and build CPU-only reference with optional CUDA smoke. Do not i
 [MG-REL-02 scoped graph robustness reference](research/middleground-2026-12-19/mg-rel-02-session-01.md) updates the prospective CPU fixture with G1 evidence and matched-composition controls. No FRACTALS milestone is credited.
 
 [Permanent findings register](FINDINGS.md) indexes the cumulative research evidence and pending native validation.
+
+
+## NEXT-96 source intake — 2026-12-20
+
+[FRACTALS-NEXT96-2026-12-20](research/middleground-2026-12-19/next96-reference.md) records the scoped source results and proposed discriminating test. Native claim status and gate accounting remain as previously recorded.
