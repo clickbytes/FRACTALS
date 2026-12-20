@@ -29,3 +29,5 @@ MIDDLE GROUND denotes a candidate shared invariant description. Distinguish thre
 [Restricted graph growth and transport reference packet](../research/middleground-2026-12-19/README.md) proposes a CPU FP64 geometry fixture and preserves spectral-versus-transport and trap controls. No physical time or geometry gate is advanced.
 
 [MG-REL-02 geometry and dynamical reference](../research/middleground-2026-12-19/mg-rel-02-session-01.md) includes actual degree-preserving perturbation fractions, spectral/volume discrimination, low-mode trap participation and the separate supplied harmonic ratio 2.
+
+[NEXT-96 conditional transport and spectral reference](../research/middleground-2026-12-19/next96-reference.md) records the distance replication, fixed-cut reversal, exact static reductions and failed numerical guard cases for a future CPU fixture.
